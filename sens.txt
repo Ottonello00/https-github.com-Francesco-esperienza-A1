@@ -1,0 +1,103 @@
+unsigned long tempoora=0, tempoinizio=0;
+const int sens_rotazione = A0;  // Analog input pin that the potentiometer is attached to
+const int sens_infrarossi= 9; // Analog output pin that the LED is attached to
+#define INT_SENS_ROT 2
+#define INT_SENS_INFRA 3
+int Stato_sens_rot;
+int Stato_sens_infra;
+
+
+
+
+int sensorValue = 0;        // value read from the pot
+int outputValue = 0;        // value output to the PWM (analog out)
+const int buttonPin = 2;
+
+
+
+
+void setup() {
+  pinMode(INT_SENS_ROT, INPUT);
+  pinMode(INT_SENS_INFRA, INPUT);
+  // initialize serial communications at 9600 bps:
+  Serial.begin(9600);
+  pinMode(buttonPin, INPUT);
+}
+
+
+
+
+void loop() {
+  Stato_sens_rot= digitalRead(INT_SENS_ROT);
+  Stato_sens_infra= digitalRead(INT_SENS_INFRA);
+
+
+
+
+
+
+  tempoora=millis();
+
+
+
+
+ 
+  if (Stato_sens_rot == HIGH) {
+
+
+
+
+if( tempoora-tempoinizio>=0 && tempoora-tempoinizio<3000){
+  // read the analog in value:
+  sensorValue = analogRead(sens_rotazione);
+  // map it to the range of the analog out:
+  outputValue = map(sensorValue, 0, 1023, 0, 255);
+  // change the analog out value:
+  analogWrite(sens_infrarossi, outputValue);
+
+
+
+
+  // print the results to the serial monitor:
+  Serial.print("sensorRot = ");
+  Serial.println(sensorValue);
+  Serial.print("output = ");
+  Serial.println(outputValue);
+   }
+
+
+
+
+  } else if (Stato_sens_rot == LOW){
+    if( tempoora-tempoinizio>=0 && tempoora-tempoinizio<3000){
+    Serial.println("nessun sensore di rotazione ");
+    }
+  }
+ 
+  if (Stato_sens_infra == HIGH ) {
+    if( tempoora-tempoinizio>=0 && tempoora-tempoinizio<3000){
+
+
+
+
+   int buttonState = digitalRead(buttonPin); // Legge il valore del pulsante
+   Serial.print("sensorInfra = ");
+   Serial.println(buttonState);              // Scrive il valore su monitor seriale
+
+
+
+
+
+
+
+
+    }
+
+
+  } else if (Stato_sens_infra == LOW){
+    if( tempoora-tempoinizio>=0 && tempoora-tempoinizio<3000){
+    Serial.println("nessun sensore di vibrazione ");
+    }
+  }
+}
+
